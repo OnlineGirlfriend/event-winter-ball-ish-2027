@@ -2,7 +2,7 @@
 
 /mob/living/basic/pony/lunar_new_year
 	desc = "Oh, it's... it's an actual horse. This one seems to bring good luck."
-	icon = "modular_event/lunar_new_year_2027/icons/horse.dmi"
+	icon = 'modular_event/lunar_new_year_2027/icons/horse.dmi'
 	icon_state = "lny_horse"
 	icon_living = "lny_horse"
 	icon_dead = "horse_dead"
@@ -14,7 +14,7 @@
 	pressure_resistance = 200
 	habitable_atmos = null
 	minimum_survivable_temperature = 0
-	maximum_survivable_temperature = 1500
+	maximum_survivable_temperature = 1500 // don't kill your party horse
 
 /mob/living/basic/pony/lunar_new_year/Initialize(mapload)
 	. = ..()
