@@ -125,6 +125,17 @@
 	tastes = list("the loss of 5 TC" = 1, "eaten friend" = 1)
 	spawned_mob = /mob/living/basic/pony/dangerous
 
+/obj/item/food/monkeycube/lny_horse
+	name = "a horse cube"
+	desc = "A special friend for you. Just add water."
+	bite_consumption = 10
+	food_reagents = list(
+		/datum/reagent/toxin = 15,
+		/datum/reagent/medicine/strange_reagent = 1,
+	)
+	tastes = list("the Year of the Horse" = 1, "good luck" = 1)
+	spawned_mob = /mob/living/basic/pony/lunar_new_year
+
 /obj/item/food/monkeycube/random
 	name = "monster cube"
 	desc = "A cube that, when water is added, creates a random creature. Who knows what's inside?"

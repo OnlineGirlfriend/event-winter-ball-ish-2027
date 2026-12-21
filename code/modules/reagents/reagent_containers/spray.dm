@@ -409,6 +409,16 @@
 	. = ..()
 	icon_state = pick("sprayer_sus_1", "sprayer_sus_2", "sprayer_sus_3", "sprayer_sus_4", "sprayer_sus_5","sprayer_sus_6", "sprayer_sus_7", "sprayer_sus_8")
 
+// Water //
+
+/obj/item/reagent_containers/spray/water
+	desc = "A spray bottle filled with plain water."
+	amount_per_transfer_from_this = 1
+	has_variable_transfer_amount = FALSE
+	can_toggle_range = FALSE
+	volume = 10
+	list_reagents = list(/datum/reagent/water = 10)
+
 // Spray bottle skins
 /datum/atom_skin/med_spray
 	abstract_type = /datum/atom_skin/med_spray
