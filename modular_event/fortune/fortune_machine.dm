@@ -36,16 +36,7 @@
 	icon_state = "slots"
 	density = TRUE
 	var/telling_fortune = FALSE
-	/// List of "remedy" items for people with two of the same element in their stems (imbalanced)
-	/// Based on the chinese five element destructive cycle (wood -> earth -> water -> fire -> metal -> wood)
-	/// EG the "earth" key should have "wood" items since wood is destructive to earth
-	var/static/alist/remedy_trinkets = alist(
-		wood = list(/obj/item/papercutter, /obj/item/coin/silver),
-		fire = list(/obj/item/reagent_containers/spray),
-		earth = list(/obj/item/clipboard),
-		metal = list(/obj/item/lighter),
-		water = list(/obj/item/stack/ore/slag),
-	)
+
 	/// All ten Scrubbier personaility traits.
 	var/static/list/traits = list(
 		SCRUB_TRAIT_PROFANE, SCRUB_TRAIT_WARM, SCRUB_TRAIT_SLANGY, SCRUB_TRAIT_POMPOUS,
