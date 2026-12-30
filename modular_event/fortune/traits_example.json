@@ -1,0 +1,35 @@
+{
+	"ckey": "uwumacaronitime",
+	"state": "ready",
+	"server": "manuel",
+	"trait": "Pompous",
+	"runnerUp": "Excitable",
+	"scores": {
+		"Profane": -0.22,
+		"Warm": 0.24,
+		"Slangy": 0.09,
+		"Pompous": 1.99,
+		"Bloodthirsty": -0.52,
+		"Lawful": -0.55,
+		"Excitable": 0.62,
+		"Dialect": 0.39,
+		"Uncertain": 0.6,
+		"Paranoid": -0.23
+	},
+	"traitWords": ["perhaps", "suppose", "apparently", "though", "rather"],
+	"runnerUpWords": ["wow", "aw", "cool", "woah", "oooh"],
+	"distinctive": [
+		"maximum",
+		"apologies",
+		"nt",
+		"capable",
+		"noted",
+		"picking",
+		"bsa",
+		"concerning",
+		"crit",
+		"sigh"
+	],
+	"rounds": 29,
+	"thin": false
+}
