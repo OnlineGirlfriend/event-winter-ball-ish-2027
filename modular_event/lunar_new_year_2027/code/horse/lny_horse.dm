@@ -83,6 +83,21 @@
 		animate(rider, pixel_y = height, time = 0.21 SECONDS, flags = ANIMATION_RELATIVE, easing = CUBIC_EASING|EASE_OUT, tag = ANIM_TAG_LEAP)
 		animate(pixel_y = -height, time = 0.21 SECONDS, flags = ANIMATION_RELATIVE, easing = CUBIC_EASING|EASE_IN)
 
+// Reposition the rider because this horse is bigger than the tg pony
+
+/datum/component/riding/creature/pony/lunar_new_year/get_rider_offsets_and_layers(pass_index, mob/offsetter)
+	return list(
+		TEXT_NORTH = list(0, 14),
+		TEXT_SOUTH = list(0, 14),
+		TEXT_EAST =  list(0, 14),
+		TEXT_WEST =  list(8, 14),
+	)
+
+/mob/living/basic/pony/lunar_new_year/tamed(mob/living/tamer, atom/food)
+	. = ..()
+	RemoveElement(/datum/element/ridable, /datum/component/riding/creature/pony)
+	AddElement(/datum/element/ridable, /datum/component/riding/creature/pony/lunar_new_year)
+
 // LNY Horse Box //
 
 /obj/item/storage/box/syndicate/horse_box/lunar_new_year
