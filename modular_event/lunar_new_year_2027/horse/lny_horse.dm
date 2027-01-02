@@ -1,3 +1,5 @@
+#define ANIM_TAG_LEAP "leap"
+
 // Lunar New Year HORSE //
 
 /mob/living/basic/pony/lunar_new_year
@@ -5,16 +7,17 @@
 	icon = 'modular_event/lunar_new_year_2027/icons/horse.dmi'
 	icon_state = "lny_horse"
 	icon_living = "lny_horse"
-	icon_dead = "horse_dead"
+	icon_dead = "horse_dead" // "censored" sprite; won't appear as long as there's horse ascension tho
 	health = 100
 	maxHealth = 100
+	var/strength = 50 // clears jumps of all heights
 	greyscale_config = null
-	greyscale_colors = null // or do I override this in initialize?
+	greyscale_colors = null
 	ponycolors = null // see above
 	pressure_resistance = 200
 	habitable_atmos = null
 	minimum_survivable_temperature = 0
-	maximum_survivable_temperature = 1500 // don't kill your party horse
+	maximum_survivable_temperature = 1500 // don't cook your party horse
 
 /mob/living/basic/pony/lunar_new_year/Initialize(mapload)
 	. = ..()
@@ -63,6 +66,17 @@
 	var/static/list/food_types = list(/obj/item/food/grown/apple)
 	AddComponent(/datum/component/tameable, food_types = food_types, tame_chance = 100, bonus_tame_chance = 15, unique = unique_tamer)
 
+// Horse leaping; ported from horsetest
+
+/mob/living/basic/pony/lunar_new_year/proc/leap(height = 12)
+	animate(src, flags = ANIMATION_END_NOW, tag = ANIM_TAG_LEAP)
+	animate(src, pixel_y = height, time = 0.21 SECONDS, flags = ANIMATION_RELATIVE, easing = CUBIC_EASING|EASE_OUT, tag = ANIM_TAG_LEAP)
+	animate(pixel_y = -height, time = 0.21 SECONDS, flags = ANIMATION_RELATIVE, easing = CUBIC_EASING|EASE_IN)
+	for(var/mob/living/rider in src.buckled_mobs)
+		animate(rider, flags = ANIMATION_END_NOW)
+		animate(rider, pixel_y = height, time = 0.21 SECONDS, flags = ANIMATION_RELATIVE, easing = CUBIC_EASING|EASE_OUT, tag = ANIM_TAG_LEAP)
+		animate(pixel_y = -height, time = 0.21 SECONDS, flags = ANIMATION_RELATIVE, easing = CUBIC_EASING|EASE_IN)
+
 // LNY Horse Box //
 
 /obj/item/storage/box/syndicate/horse_box/lunar_new_year
@@ -95,3 +109,5 @@
 	can_toggle_range = FALSE
 	volume = 10
 	list_reagents = list(/datum/reagent/water = 10)
+
+#undef ANIM_TAG_LEAP

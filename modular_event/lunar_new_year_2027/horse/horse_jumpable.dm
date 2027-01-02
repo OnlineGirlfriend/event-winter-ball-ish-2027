@@ -13,18 +13,17 @@
 
 /datum/component/horse_jumpable/Initialize(min_strength_stat = 20, jump_height = 12, dir_flags = NORTH | EAST | SOUTH | WEST)
 	. = ..()
+	if (!isatom(parent))
+		return COMPONENT_INCOMPATIBLE
 	src.min_strength_stat = min_strength_stat
 	src.jump_height = jump_height
 	src.relative_dir_flags = dir_flags
 
 /datum/component/horse_jumpable/RegisterWithParent()
 	. = ..()
-	if (!isatom(parent))
-		return COMPONENT_INCOMPATIBLE
 
 	RegisterSignal(parent, COMSIG_ATOM_TRIED_PASS, PROC_REF(can_allow_through))
 	RegisterSignal(parent, COMSIG_ATOM_BUMPED, PROC_REF(on_bumped))
-	//RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved), override = TRUE)
 
 /datum/component/horse_jumpable/UnregisterFromParent()
 	. = ..()
@@ -38,23 +37,16 @@
 
 	if(isliving(mover))
 		var/mob/living/rider = mover
-		if(istype(rider.buckled, /mob/living/basic/horse))
+		if(istype(rider.buckled, /mob/living/basic/pony/lunar_new_year))
 			return COMSIG_COMPONENT_PERMIT_PASSAGE
 	return
 
-/datum/component/horse_jumpable/proc/on_entered(atom/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
-	SIGNAL_HANDLER
-	return
-
-
 /datum/component/horse_jumpable/proc/on_bumped(atom/source, atom/movable/bumped)
 	SIGNAL_HANDLER
-	var/mob/living/basic/horse/mount = bumped
+	var/mob/living/basic/pony/lunar_new_year/mount = bumped
 	if(!istype(mount))
 		return
 	var/border_dir = get_dir(source.loc, bumped.loc)
-	// Why do we have to rotate by an additional 90 degrees?
-	log_game("Relative Dir Flags [relative_dir_flags]")
 	var/turned = turn(border_dir, dir2angle(source.dir))
 	var/result = relative_dir_flags & turned
 	if(result == 0)
@@ -92,4 +84,4 @@
 		// In case the horse is sentient
 		to_chat(mount, span_warning(horse_chat_msg))
 		mount.balloon_alert(mount, horse_balloon_msg)
-	COOLDOWN_START(src, refuse_message_cooldown, 1 SECONDS)
+		COOLDOWN_START(src, refuse_message_cooldown, 1 SECONDS)

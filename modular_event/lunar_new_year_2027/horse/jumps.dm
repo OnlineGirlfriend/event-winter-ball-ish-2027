@@ -1,6 +1,6 @@
 // Horse Jumps //
 
-// ported from horsetest. code by uwumacoronitime and OnlineGirlfriend //
+// ported from horsetest. code by uwumacaronitime and OnlineGirlfriend //
 
 /// A barrier that can be jumped over by a rider on a sufficiently fast horse. (To be changed to strength later)
 /obj/structure/barricade/horse_jump
@@ -36,7 +36,7 @@
 		to_chat(user, span_notice("You [anchored ? "fasten the jump to":"unfasten the jump from"] the floor."))
 	return TRUE
 
-/obj/structure/barricade/proc/check_anchored(checked_anchored)
+/obj/structure/barricade/horse_jump/proc/check_anchored(checked_anchored)
 	if(anchored == checked_anchored)
 		return TRUE
 
