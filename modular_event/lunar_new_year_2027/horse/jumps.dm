@@ -2,7 +2,6 @@
 
 // ported from horsetest. code by uwumacaronitime and OnlineGirlfriend //
 
-/// A barrier that can be jumped over by a rider on a sufficiently fast horse. (To be changed to strength later)
 /obj/structure/barricade/horse_jump
 	name = "crossrail" // the simplest of jumps
 	desc = "A barrier designed to be jumped over on horseback. This one looks incredibly easy to clear."

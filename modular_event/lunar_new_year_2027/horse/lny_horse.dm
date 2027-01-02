@@ -13,7 +13,7 @@
 	var/strength = 50 // clears jumps of all heights
 	greyscale_config = null
 	greyscale_colors = null
-	ponycolors = null // see above
+	ponycolors = null
 	pressure_resistance = 200
 	habitable_atmos = null
 	minimum_survivable_temperature = 0
@@ -61,7 +61,7 @@
 		"Quhuang",
 		"Hualiu",
 		"Luer",
-		"Daoli"
+		"Daoli",
 		)
 	var/static/list/food_types = list(/obj/item/food/grown/apple)
 	AddComponent(/datum/component/tameable, food_types = food_types, tame_chance = 100, bonus_tame_chance = 15, unique = unique_tamer)
