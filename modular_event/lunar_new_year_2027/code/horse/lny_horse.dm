@@ -80,7 +80,7 @@
 // LNY Horse Box //
 
 /obj/item/storage/box/syndicate/horse_box/lunar_new_year
-	name = "A horse box"
+	name = "a Lunar horse box"
 	desc = "A special Lunar New Year gift for you!"
 	icon_state = "hugbox"
 	illustration = "heart"
